@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "637ab47cbae77d8dfb556d24eed2d734c6da3a15a604d0f42000be7f02be0d18",
-      "source": {
-        "revision": "b03fb6657ce7deb5a0deed3123fea02681723573",
-        "path": "README.md",
-        "sha256": "fe8eb26a31cef1d75fbe1818884ea080e83ddfe112467e67fe5ad46707cf45d7",
-        "authors": [
-          "Ronald L. Graham"
-        ],
-        "locator": "Erdős and Graham (1980), Section 9, printed p. 96, paragraph beginning “It is easy to see”.",
-        "prior_credit": "The monograph credits Ronald L. Graham, D. H. Lehmer and Emma Lehmer for the positive powers of two and minus one. Quanyu Tang gives an independent proof for the positive powers of two. Alexander Kalmynin records the Novák number construction for minus one. Chung Ping Ngai, Lam Cho Ho and Wong Ka Fai give a construction for minus two. Manan Gupta formalizes the case where the residue is the negative of a power of two with positive integer exponent. D. H. and Emma Lehmer computed the first nontrivial solution for residue three."
-      },
       "reading": {
         "en": {
           "statement": "Does the congruence $2^n \\equiv k \\pmod{n}$ have infinitely many positive integer solutions $n$ for every fixed integer $k \\ne 1$?",
@@ -35,7 +23,43 @@
           "title": "格雷厄姆关于二的幂同余的猜想（Erdős 问题 479）",
           "value": "Lean 命题明确了整数余数的取值范围，以及每个余数都要求无穷多个正模数。正数、零和负数情形的证明与反例可以对照同一命题。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "模一对所有整数同余，加入或删除这一个模数保持无穷性。零模数被排除。余数一在正整数中仅有模一解。零、负一和负二均在命题范围中。",
+        "correspondence": {
+          "conclusion": "每个合格整数参数的正整数解集都无穷。经典否定等价于存在一个合格参数和一个自然数界，使其所有正整数解都位于该界内。",
+          "correspondence": "固定 Erdos479.erdos_479 的展开与冻结目标具有相同的整数参数量词和整数同余。冻结目标对自然数集合显式加 0 < n，至多删掉零，集合无穷性双向保持。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/479.lean#L35",
+          "definitions": "对于固定整数 k，解集由所有整除 2 的 n 次幂减去 k 的正整数 n 组成。指数和模数取同一个 n，整数强制转换只用于模数。",
+          "hypotheses": "k 是异于一的整数，n 是正整数。原文允许负整数余数，唐文给出零的情形。无上界、素性、互素性或对每个余数使用相同模数的附加要求。",
+          "reviewer": "site-review-jBoTHJF6Xuj3SzGHRmsXpSsQBZW4HWFjeEps4SOWwCs",
+          "scope": "原书该段只提出一项无穷性猜想。该段的限定余数证明、绝对值至多一百的搜索及余数三的最小非平凡解各有对应的实际范围。相邻段落的阶乘余数和 Newman 猜想各有自己的对象。",
+          "source_statement": "原书第 9 节印本第 96 页的 “An old conjecture of Graham asserts that for all k ≠ 1, there are infinitely many n so that 2ⁿ ≡ k (mod n).” 对应索引第 479 题，也与 Tang 札记第 1 节的整数参数、正整数解集合及猜想 1.1 一致。https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=92 https://www.erdosproblems.com/479"
+        },
+        "dependencies": "冻结文件导入 Mathlib 并只定义一个闭合 Prop。类型为整数和自然数，关系为整数同余，结论为 Set.Infinite。固定上游的一般声明留有 sorry，Gupta 的声明只核对特例的书目和适用范围。",
+        "domains": "参数 k 取全部整数，排除一。候选 n 取自然数的正数子集，幂值和余数在整数中比较，模数使用该自然数的整数像。",
+        "evidence": {
+          "audit_sha256": "1a5c1d6f4f64d1633de29c3973243f5a836894daff4b954c7313e1f952bb9159",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2c289fde19194765a4206667634c837dc96ce322cffd829c1ab4801f745d7dc5"
+        },
+        "nonvacuity": "例如 n 取二的幂给出余数零的无穷多个解，n 取三的幂给出余数负一的无穷多个解。解的存在性随模一自动成立，无穷性需要额外论证。",
+        "preparer": "site-publication-b03fb6657ce7deb5a0deed3123fea02681723573",
+        "reviewer": "site-review-jBoTHJF6Xuj3SzGHRmsXpSsQBZW4HWFjeEps4SOWwCs",
+        "source_sha256": "fe8eb26a31cef1d75fbe1818884ea080e83ddfe112467e67fe5ad46707cf45d7",
+        "target_digest": "637ab47cbae77d8dfb556d24eed2d734c6da3a15a604d0f42000be7f02be0d18"
+      },
+      "source": {
+        "authors": [
+          "Ronald L. Graham"
+        ],
+        "locator": "Erdős and Graham (1980), Section 9, printed p. 96, paragraph beginning “It is easy to see”.",
+        "path": "README.md",
+        "prior_credit": "The monograph credits Ronald L. Graham, D. H. Lehmer and Emma Lehmer for the positive powers of two and minus one. Quanyu Tang gives an independent proof for the positive powers of two. Alexander Kalmynin records the Novák number construction for minus one. Chung Ping Ngai, Lam Cho Ho and Wong Ka Fai give a construction for minus two. Manan Gupta formalizes the case where the residue is the negative of a power of two with positive integer exponent. D. H. and Emma Lehmer computed the first nontrivial solution for residue three.",
+        "revision": "b03fb6657ce7deb5a0deed3123fea02681723573",
+        "sha256": "fe8eb26a31cef1d75fbe1818884ea080e83ddfe112467e67fe5ad46707cf45d7"
+      },
+      "state": "ready",
+      "target_digest": "637ab47cbae77d8dfb556d24eed2d734c6da3a15a604d0f42000be7f02be0d18"
     }
   }
 }
