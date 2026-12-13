@@ -18,9 +18,9 @@ Authors: Ronald L. Graham
 
 Location: Erdős and Graham (1980), Section 9, printed p. 96, paragraph beginning “It is easy to see”.
 
-The monograph credits Ronald L. Graham, D. H. Lehmer and Emma Lehmer for the positive powers of two and minus one. Quanyu Tang gives an independent proof for the positive powers of two. Alexander Kalmynin records the Novák number construction for minus one. Chung Ping Ngai, Lam Cho Ho and Wong Ka Fai give a construction for minus two. Manan Gupta formalizes the case of negative powers of two. D. H. and Emma Lehmer computed the first nontrivial solution for residue three.
+The monograph credits Ronald L. Graham, D. H. Lehmer and Emma Lehmer for the positive powers of two and minus one. Quanyu Tang gives an independent proof for the positive powers of two. Alexander Kalmynin records the Novák number construction for minus one. Chung Ping Ngai, Lam Cho Ho and Wong Ka Fai give a construction for minus two. Manan Gupta formalizes the case where the residue is the negative of a power of two with positive integer exponent. D. H. and Emma Lehmer computed the first nontrivial solution for residue three.
 
-Previous manuscript commit: `3e5cf53cb356be95e43593f0c4ffa0ce9a4f13d9`
+Previous manuscript commit: `6ff5ba689120f5ebc18869859c09af802acfd8d1`
 
 ## 中文题名
 
