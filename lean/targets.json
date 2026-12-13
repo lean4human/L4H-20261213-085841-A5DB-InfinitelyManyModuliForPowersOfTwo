@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-085841-A5DB-InfinitelyManyModuliForPowersOfTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "637ab47cbae77d8dfb556d24eed2d734c6da3a15a604d0f42000be7f02be0d18",
+      "source": {
+        "revision": "3e5cf53cb356be95e43593f0c4ffa0ce9a4f13d9",
+        "path": "README.md",
+        "sha256": "235ff9c52cdfb2a00fcb8b899bcbfb450ead13d96687d1f5bac8ab27893570d9",
+        "authors": [
+          "Ronald L. Graham"
+        ],
+        "locator": "Erdős and Graham (1980), Section 9, printed p. 96, paragraph beginning “It is easy to see”.",
+        "prior_credit": "The monograph credits Ronald L. Graham, D. H. Lehmer and Emma Lehmer for the positive powers of two and minus one. Quanyu Tang gives an independent proof for the positive powers of two. Alexander Kalmynin records the Novák number construction for minus one. Chung Ping Ngai, Lam Cho Ho and Wong Ka Fai give a construction for minus two. Manan Gupta formalizes the case of negative powers of two. D. H. and Emma Lehmer computed the first nontrivial solution for residue three."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does the congruence $2^n \\equiv k \\pmod{n}$ have infinitely many positive integer solutions $n$ for every fixed integer $k \\ne 1$?",
+          "title": "Graham’s Congruence Conjecture for Powers of Two (Erdős Problem 479)",
+          "value": "The Lean proposition makes the range of the residue and the infinitude of positive moduli explicit. This gives proofs and counterexamples a common target across positive, zero and negative residues."
+        },
+        "zh": {
+          "statement": "对每个固定的整数 $k \\ne 1$，同余式 $2^n \\equiv k \\pmod{n}$ 是否有无穷多个正整数解 $n$？",
+          "title": "格雷厄姆关于二的幂同余的猜想（Erdős 问题 479）",
+          "value": "Lean 命题明确了整数余数的取值范围，以及每个余数都要求无穷多个正模数。正数、零和负数情形的证明与反例可以对照同一命题。"
+        }
+      }
+    }
+  }
 }
