@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every fixed integer $k \\ne 1$?",
+      "id": "fixed-integer-parameter",
+      "lean_fragment": "∀ (k : ℤ), k ≠ 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The positive integer $n$ serves as both the exponent and the modulus.",
+      "id": "positive-exponent-and-modulus",
+      "lean_fragment": "{ n : ℕ | 0 < n ∧ ((2 : ℤ) ^ n ≡ k [ZMOD (n : ℤ)]) }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the congruence $2^n \\equiv k \\pmod{n}$ have infinitely many positive integer solutions $n$",
+      "id": "infinitely-many-solutions",
+      "lean_fragment": "{ n : ℕ | 0 < n ∧ ((2 : ℤ) ^ n ≡ k [ZMOD (n : ℤ)]) }.Infinite",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个固定的整数 $k \\ne 1$，同余式 $2^n \\equiv k \\pmod{n}$ 是否有无穷多个正整数解 $n$？",
+      "id": "chinese-statement",
+      "lean_fragment": "∀ (k : ℤ), k ≠ 1 → { n : ℕ | 0 < n ∧ ((2 : ℤ) ^ n ≡ k [ZMOD (n : ℤ)]) }.Infinite",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b03fb6657ce7deb5a0deed3123fea02681723573",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement fixes a single proposition about infinitely many positive moduli for every permitted integer residue. A proof establishes all those instances. A disproof gives an allowed residue with only finitely many solutions.",
+      "credit": "Ronald L. Graham proposed the conjecture. The monograph by Erdős and Graham credits Graham, D. H. Lehmer and Emma Lehmer for the positive powers of two with positive exponent and for minus one. Quanyu Tang supplied an independent proof for those positive powers. Alexander Kalmynin records the powers of three construction for minus one. Chung Ping Ngai, Lam Cho Ho and Wong Ka Fai give a recurrence for minus two. Manan Gupta formalizes infinitude for the negatives of powers of two with positive integer exponent. The Lehmers computed the least modulus greater than one for residue three.",
+      "motivation": "The same positive integer is the exponent and the modulus. For each fixed integer residue other than one, Graham asks whether solutions can occur at arbitrarily large moduli.",
+      "statement": "Does the congruence $2^n \\equiv k \\pmod{n}$ have infinitely many positive integer solutions $n$ for every fixed integer $k \\ne 1$?",
+      "title": "Graham’s Congruence Conjecture for Powers of Two (Erdős Problem 479)"
+    },
+    "zh": {
+      "contribution": "Lean 把每个合格整数余数都对应无穷多个正模数写成一个闭合命题。证明需要覆盖全部合格余数。否证需要给出一个合格余数并证明它的解只有有限多个。",
+      "credit": "猜想由罗纳德·格雷厄姆提出。埃尔德什与格雷厄姆的专著将余数为二的正整数次幂或负一的结论归功于格雷厄姆、D. H. 莱默和埃玛·莱默。Quanyu Tang 给出了前一类的独立证明，亚历山大·卡尔梅宁记录了负一情形取三的幂的构造。Chung Ping Ngai、Lam Cho Ho 与 Wong Ka Fai 给出了负二情形的递推构造。Manan Gupta 形式化了余数为二的正整数次幂的相反数时的无穷性。莱默夫妇计算了余数为三时大于一的最小模数。",
+      "motivation": "同一个正整数同时担任指数和模数。格雷厄姆问，对每个固定且异于一的整数余数，是否总能找到任意大的模数使同余式成立。",
+      "statement": "对每个固定的整数 $k \\ne 1$，同余式 $2^n \\equiv k \\pmod{n}$ 是否有无穷多个正整数解 $n$？",
+      "title": "格雷厄姆关于二的幂同余的猜想（Erdős 问题 479）"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-085841-A5DB-InfinitelyManyModuliForPowersOfTwo",
+  "review_scope": {
+    "boundary_cases": "模一对所有整数同余，加入或删除这一个模数保持无穷性。零模数被排除。余数一在正整数中仅有模一解。零、负一和负二均在命题范围中。",
+    "correspondence": {
+      "conclusion": "每个合格整数参数的正整数解集都无穷。经典否定等价于存在一个合格参数和一个自然数界，使其所有正整数解都位于该界内。",
+      "correspondence": "固定 Erdos479.erdos_479 的展开与冻结目标具有相同的整数参数量词和整数同余。冻结目标对自然数集合显式加 0 < n，至多删掉零，集合无穷性双向保持。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/479.lean#L35",
+      "definitions": "对于固定整数 k，解集由所有整除 2 的 n 次幂减去 k 的正整数 n 组成。指数和模数取同一个 n，整数强制转换只用于模数。",
+      "hypotheses": "k 是异于一的整数，n 是正整数。原文允许负整数余数，唐文给出零的情形。无上界、素性、互素性或对每个余数使用相同模数的附加要求。",
+      "reviewer": "site-review-jBoTHJF6Xuj3SzGHRmsXpSsQBZW4HWFjeEps4SOWwCs",
+      "scope": "原书该段只提出一项无穷性猜想。该段的限定余数证明、绝对值至多一百的搜索及余数三的最小非平凡解各有对应的实际范围。相邻段落的阶乘余数和 Newman 猜想各有自己的对象。",
+      "source_statement": "原书第 9 节印本第 96 页的 “An old conjecture of Graham asserts that for all k ≠ 1, there are infinitely many n so that 2ⁿ ≡ k (mod n).” 对应索引第 479 题，也与 Tang 札记第 1 节的整数参数、正整数解集合及猜想 1.1 一致。https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=92 https://www.erdosproblems.com/479"
+    },
+    "dependencies": "冻结文件导入 Mathlib 并只定义一个闭合 Prop。类型为整数和自然数，关系为整数同余，结论为 Set.Infinite。固定上游的一般声明留有 sorry，Gupta 的声明只核对特例的书目和适用范围。",
+    "domains": "参数 k 取全部整数，排除一。候选 n 取自然数的正数子集，幂值和余数在整数中比较，模数使用该自然数的整数像。",
+    "nonvacuity": "例如 n 取二的幂给出余数零的无穷多个解，n 取三的幂给出余数负一的无穷多个解。解的存在性随模一自动成立，无穷性需要额外论证。",
+    "preparer": "site-publication-b03fb6657ce7deb5a0deed3123fea02681723573",
+    "reviewer": "site-review-jBoTHJF6Xuj3SzGHRmsXpSsQBZW4HWFjeEps4SOWwCs",
+    "source_sha256": "fe8eb26a31cef1d75fbe1818884ea080e83ddfe112467e67fe5ad46707cf45d7",
+    "target_digest": "637ab47cbae77d8dfb556d24eed2d734c6da3a15a604d0f42000be7f02be0d18"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ronald L. Graham"
+    ],
+    "locator": "Erdős and Graham (1980), Section 9, printed p. 96, paragraph beginning “It is easy to see”.",
+    "path": "README.md",
+    "prior_credit": "The monograph credits Ronald L. Graham, D. H. Lehmer and Emma Lehmer for the positive powers of two and minus one. Quanyu Tang gives an independent proof for the positive powers of two. Alexander Kalmynin records the Novák number construction for minus one. Chung Ping Ngai, Lam Cho Ho and Wong Ka Fai give a construction for minus two. Manan Gupta formalizes the case where the residue is the negative of a power of two with positive integer exponent. D. H. and Emma Lehmer computed the first nontrivial solution for residue three.",
+    "revision": "b03fb6657ce7deb5a0deed3123fea02681723573",
+    "sha256": "fe8eb26a31cef1d75fbe1818884ea080e83ddfe112467e67fe5ad46707cf45d7"
+  },
+  "source_digest": "fe8eb26a31cef1d75fbe1818884ea080e83ddfe112467e67fe5ad46707cf45d7",
+  "sources": {
+    "README.md": {
+      "sha256": "fe8eb26a31cef1d75fbe1818884ea080e83ddfe112467e67fe5ad46707cf45d7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (k : ℤ), k ≠ 1 → { n : ℕ | 0 < n ∧ ((2 : ℤ) ^ n ≡ k [ZMOD (n : ℤ)]) }.Infinite\n)\n",
+    "state": "preparing",
+    "target_digest": "637ab47cbae77d8dfb556d24eed2d734c6da3a15a604d0f42000be7f02be0d18"
+  },
+  "target_id": "proposition"
+}
